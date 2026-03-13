@@ -71,12 +71,11 @@ const std::string_view doc_hello = R"XHTML(
 </html>
 )XHTML";
 
-int main(int argc, char* argv[])
-{
-    xhtml::context ctx = xhtml::make_context();
-    xhtml::renderer renderer = xhtml::make_renderer_opengl33();
+int main(int argc, char* argv[]) {
+    xhtml::context ctx        = xhtml::make_context();
+    xhtml::renderer renderer  = xhtml::make_renderer_opengl33();
 
-    xhtml::document doc = xhtml::parse_document(ctx, doc_hello);
+    xhtml::document doc       = xhtml::parse_document(ctx, doc_hello);
     xhtml::view document_view = xhtml::layout_document(ctx, doc, {
         .viewport_width = 1280,
         .viewport_height = 720,
